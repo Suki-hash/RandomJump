@@ -25,3 +25,13 @@ jobs:
 
       - name: Build debug and release
         run: gradle build
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: RandomJump-APK
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
